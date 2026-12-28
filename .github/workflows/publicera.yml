@@ -20,6 +20,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      - name: Kontrollera Supabase (läser bara, stoppar inte publiceringen)
+        continue-on-error: true
+        run: |
+          . ./.env.production
+          for t in lesson_sessions practice_days; do
+            echo "tabell $t: $(curl -sS -m 20 -H "apikey: $NEXT_PUBLIC_SUPABASE_KEY" "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/$t?select=*&limit=1")"
+          done
+          curl -sS -m 20 -H "apikey: $NEXT_PUBLIC_SUPABASE_KEY" "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/settings" | jq -c '"inloggning:", {disable_signup, mailer_autoconfirm}'
       - run: npm ci
       - run: npm test
       - run: npm run build
