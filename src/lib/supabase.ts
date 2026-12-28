@@ -7,7 +7,9 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? "";
 export const konfigurerad = url !== "" && key !== "";
 export const db = createClient(url || "http://saknas.invalid", key || "saknas");
 
-export type Profil = { id: string; name: string; form: Form };
+/** Hur mycket hjälp personen vill ha i lektionen. */
+export type Stod = "mycket" | "mindre";
+export type Profil = { id: string; name: string; form: Form; stod?: Stod };
 export type Session = {
   id: string;
   couple_id: string;
@@ -35,6 +37,7 @@ const FEL: [RegExp, string][] = [
   [/not confirmed/i, "E-posten är inte bekräftad. Stäng av ”Confirm email” i Supabase, eller tryck på länken i mejlet."],
   [/valid.*email|email.*invalid/i, "E-postadressen ser inte rätt ut."],
   [/rate limit|too many/i, "För många försök. Vänta en stund och försök igen."],
+  [/review_cards|save_review|'stod'|"stod"/, "Databasen behöver uppdateras. Kör filen 20261229000000_egen_ovning.sql i Supabase."],
   [/fel_kod/, "Koden stämmer inte, eller så har den gått ut."],
   [/egen_kod/, "Det där är din egen kod. Skriv in den på den andra mobilen."],
   [/redan_ihopkopplad/, "Du är redan ihopkopplad med någon."],

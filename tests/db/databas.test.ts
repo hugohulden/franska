@@ -93,7 +93,7 @@ describe("lektion", () => {
 });
 
 describe("säkerhet", () => {
-  const tabeller = ["profiles", "couples", "couple_members", "lesson_sessions", "phrase_ratings", "practice_days"];
+  const tabeller = ["profiles", "couples", "couple_members", "lesson_sessions", "phrase_ratings", "practice_days", "review_cards", "review_logs"];
   it("en annan inloggad person ser ingenting", async () => {
     for (const t of tabeller) {
       const { data, error } = await x.c.from(t).select("*");
@@ -115,5 +115,17 @@ describe("säkerhet", () => {
     expect((await x.c.from("couple_members").insert({ couple_id: crypto.randomUUID(), user_id: x.id, seat: "b" })).error).not.toBeNull();
     await a.c.from("profiles").update({ name: "Hackad" }).eq("id", b.id);
     expect((await b.c.from("profiles").select("name").eq("id", b.id).single()).data!.name).toBe("Bo");
+  });
+  it("repetitionskorten är privata, även för partnern", async () => {
+    const kort = { phrase_id: "f1", kind: "saga", due: new Date().toISOString(), card: { reps: 0 } };
+    expect((await a.c.from("review_cards").insert(kort)).error).toBeNull();
+    const ny = { p_phrase: "f1", p_kind: "saga", p_rating: "satt", p_due: "2030-01-01T00:00:00Z", p_card: { reps: 1 } };
+    expect((await a.c.rpc("save_review", ny)).error).toBeNull();
+    expect((await b.c.rpc("save_review", ny)).error?.message).toContain("inget_kort");
+    expect((await b.c.from("review_cards").select("*")).data).toEqual([]);
+    expect((await b.c.from("review_logs").select("*")).data).toEqual([]);
+    expect((await b.c.from("review_cards").insert({ ...kort, user_id: a.id })).error).not.toBeNull();
+    expect((await a.c.from("review_cards").select("card")).data).toEqual([{ card: { reps: 1 } }]);
+    expect((await a.c.from("review_logs").select("rating")).data).toEqual([{ rating: "satt" }]);
   });
 });

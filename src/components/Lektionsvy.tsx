@@ -1,15 +1,15 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { db, felText, type Betygsrad, type Profil, type Session } from "../lib/supabase";
-import { hittaFras, hittaLektion, nodfraser, siffror } from "../lib/content";
-import { FASNAMN, FASTID, andra, byggSteg, kraverBada, type Betyg, type Fas, type Seat, type Steg } from "../lib/steps";
-import { resolveForm } from "../lib/form";
+import { hittaFras, hittaLektion } from "../lib/content";
+import { FASNAMN, FASTID, andra, byggSteg, kraverBada, traningsfraser, type Betyg, type Fas, type Seat, type Steg } from "../lib/steps";
 import { bedom, losningar, summera, type Antal, type Svar } from "../lib/order";
-import type { Lektion, Roll, Rond } from "../lib/schema";
+import type { Lektion, Rond } from "../lib/schema";
 import { useTandSkarm, type useLive } from "../lib/useLive";
 import { spela } from "../lib/audio";
 import { hamtaStreak } from "./App";
-import { Ark, FARG, Fel, Franska, Knapp, Ljud, LjudRad, Marken, Skarm } from "./ui";
+import { Uppdrag } from "./Uppdrag";
+import { BETYG, FARG, Fel, Franska, Knapp, Ljud, LjudRad, Marken, Skarm, Tur } from "./ui";
 
 type Live = ReturnType<typeof useLive>;
 type Props = { session: Session; live: Live; jag: Profil; partner: Profil; seat: Seat };
@@ -32,12 +32,14 @@ export function Lektionsvy(props: Props) {
   const { session, live, partner, seat } = props;
   const [fel, setFel] = useState<string | null>(null);
   const [skickar, setSkickar] = useState(false);
+  // Det servitören skriver upp under uppdraget följer med till svarsskärmen.
+  const [notor, setNotor] = useState<Record<number, Antal>>({});
   useTandSkarm(!session.paused_at);
 
   const lektion = hittaLektion(session.lesson_id);
   const steg = useMemo(
-    () => (lektion ? byggSteg(lektion, session.starter_seat, session.warmup) : []),
-    [lektion, session.starter_seat, session.warmup],
+    () => (lektion ? byggSteg(lektion, session.starter_seat, session.warmup, session.run_number) : []),
+    [lektion, session.starter_seat, session.warmup, session.run_number],
   );
   const s = steg[session.step];
 
@@ -97,7 +99,7 @@ export function Lektionsvy(props: Props) {
       {fel && <div className="mt-3"><Fel text={fel} /></div>}
     </>
   );
-  return <StegVy key={`${session.id}-${session.step}`} {...props} s={s} lektion={lektion} ga={ga} jagKlar={jagKlar} skickar={skickar} topp={topp} />;
+  return <StegVy key={`${session.id}-${session.step}`} {...props} s={s} lektion={lektion} ga={ga} jagKlar={jagKlar} skickar={skickar} topp={topp} notor={notor} setNotor={setNotor} />;
 }
 
 function Paus({ session, live, fel, skickar, rpc, partner }: { session: Session; live: Live; fel: string | null; skickar: boolean; partner: Profil; rpc: (n: string, a: Record<string, unknown>) => Promise<void> }) {
@@ -105,7 +107,7 @@ function Paus({ session, live, fel, skickar, rpc, partner }: { session: Session;
   const fortsatt = () => rpc("set_paused", { p_session: session.id, p_paused: false });
   const tillbaka = async () => {
     const lektion = hittaLektion(session.lesson_id)!;
-    const steg = byggSteg(lektion, session.starter_seat, session.warmup);
+    const steg = byggSteg(lektion, session.starter_seat, session.warmup, session.run_number);
     await fortsatt();
     await rpc("advance_step", { p_session: session.id, p_step: session.step, p_target: session.step - 1, p_next_phase: steg[session.step - 1].fas });
   };
@@ -128,13 +130,13 @@ function Paus({ session, live, fel, skickar, rpc, partner }: { session: Session;
   );
 }
 
-type VyProps = Props & { s: Steg; lektion: Lektion; ga: (r: 1 | -1, svar?: unknown) => Promise<void>; jagKlar: boolean; skickar: boolean; topp: (farg: boolean) => ReactNode };
-
-const Tur = ({ children }: { children: ReactNode }) => <h1 className="font-fr text-5xl leading-none font-extrabold tracking-tight">{children}</h1>;
+type VyProps = Props & { s: Steg; lektion: Lektion; ga: (r: 1 | -1, svar?: unknown) => Promise<void>; jagKlar: boolean; skickar: boolean; topp: (farg: boolean) => ReactNode; notor: Record<number, Antal>; setNotor: (n: Record<number, Antal>) => void };
 
 function StegVy(p: VyProps) {
   const { s, lektion, seat, partner, jag, session, ga, jagKlar, skickar, topp } = p;
   const [visa, setVisa] = useState(false);
+  const mycket = jag.stod !== "mindre";
+  const tranas = traningsfraser(lektion, session.run_number);
   const min = FARG[seat];
   const deras = FARG[andra(seat)];
   const vanta = `Väntar på ${partner.name} …`;
@@ -200,7 +202,7 @@ function StegVy(p: VyProps) {
       const f = lektion.fraser[s.index];
       return (
         <Skarm topp={topp(false)} knappar={bada("Jag har sagt den högt")}>
-          <p className="text-lg text-dov">Fras {s.index + 1} av {lektion.fraser.length}. Lyssna och säg högt.</p>
+          <p className="text-lg text-dov">Fras {tranas.indexOf(s.index) + 1} av {tranas.length}. Lyssna och säg högt.</p>
           <Franska>{f.fr}</Franska>
           <p className="text-2xl leading-snug">{f.sv}</p>
           <Ljud text={f.fr} ljud={f.ljud} />
@@ -224,7 +226,7 @@ function StegVy(p: VyProps) {
           <Skarm topp={topp(true)} klass={min.fylld} knappar={<p className="pb-2 text-center text-lg">{partner.name} trycker när hen har förstått dig.</p>}>
             <Tur>Du pratar</Tur>
             <p className="text-2xl leading-snug font-medium text-balance">{f.ovning[s.ovning]}</p>
-            {s.ovning === 0 || visa ? (
+            {mycket || s.ovning === 0 || visa ? (
               <div className="mt-auto flex flex-col gap-4">
                 <Franska stor={false}>{f.fr}</Franska>
                 <Ljud text={f.fr} ljud={f.ljud} />
@@ -247,6 +249,27 @@ function StegVy(p: VyProps) {
     }
   }
 
+  if (s.typ === "dialog")
+    return (
+      <Skarm topp={topp(false)} knappar={bada("Vi har läst den")}>
+        <Tur>Läs tillsammans</Tur>
+        <p className="text-xl">Så kan det låta på caféet. Läs dina repliker högt, i din färg. Tryck på en rad för att höra den.</p>
+        <ol className="flex flex-col gap-3">
+          {lektion.uppdrag.dialog.map((d, i) => {
+            const min = (d.vem === "gast") === (s.gast === seat);
+            return (
+              <li key={i} className={min ? "pl-6" : "pr-6"}>
+                <button type="button" onClick={() => spela(d.fr)} className={`w-full rounded-2xl px-4 py-3 text-left ${min ? FARG[seat].fylld : "bg-kort"}`}>
+                  <span className="block text-base opacity-80">{min ? "Du" : partner.name}</span>
+                  <span lang="fr" className="block font-fr text-xl font-semibold">{d.fr}</span>
+                  <span className="block text-base opacity-80">{d.sv}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </Skarm>
+    );
   if (s.typ === "betyg") return <Betygsatt {...p} />;
   const varianter = lektion.uppdrag.varianter;
   const rond = varianter[session.run_number % varianter.length].ronder[s.rond];
@@ -262,14 +285,15 @@ function StegVy(p: VyProps) {
             <Tur>{roll.titel}</Tur>
             <p className="text-2xl leading-snug">{roll.uppgift}</p>
             <p className="text-xl">{partner.name} är {arGast ? lektion.uppdrag.personal.titel.toLowerCase() : lektion.uppdrag.gast.titel.toLowerCase()}. Visa inte din skärm.</p>
-            {s.rond === 1 && <p className="text-xl">Den här gången är tiden kortare och ni får mindre översättning.</p>}
+            {mycket && <p className="text-xl">Du får färdiga meningar att säga, en i taget.</p>}
+            {s.rond === 1 && <p className="text-xl">Samma sorts situation, men andra önskemål och priser.</p>}
           </div>
         </Skarm>
       );
     case "uppdrag":
-      return <Uppdrag rond={rond} roll={roll} arGast={arGast} stod={s.rond === 0} jag={jag} partner={partner} klar={() => ga(1)} skickar={skickar} topp={topp(false)} seat={seat} />;
+      return <Uppdrag rond={rond} gast={lektion.uppdrag.gast} personal={lektion.uppdrag.personal} arGast={arGast} mycket={mycket} oversatt={s.rond === 0} jag={jag} partner={partner} klar={() => ga(1)} skickar={skickar} topp={topp(false)} seat={seat} notan={p.notor[s.rond] ?? {}} setNotan={(a) => p.setNotor({ ...p.notor, [s.rond]: a })} />;
     case "svar":
-      return <SvarVy rond={rond} arGast={arGast} klar={(x) => ga(1, x)} jagKlar={jagKlar} skickar={skickar} vanta={vanta} topp={topp(false)} />;
+      return <SvarVy rond={rond} arGast={arGast} mycket={mycket} start={p.notor[s.rond] ?? {}} klar={(x) => ga(1, x)} jagKlar={jagKlar} skickar={skickar} vanta={vanta} topp={topp(false)} />;
     case "resultat": {
       const svar = session.answers[String(session.step - 1)] ?? {};
       return <ResultatVy rond={rond} gast={svar[s.gast] as Svar | undefined} personal={svar[andra(s.gast)] as Svar | undefined} knapp={<Knapp disabled={skickar} onClick={() => ga(1)}>{s.rond === 0 ? "Byt roller" : "Till avslutet"}</Knapp>} topp={topp(false)} />;
@@ -277,99 +301,8 @@ function StegVy(p: VyProps) {
   }
 }
 
-function Uppdrag({ rond, roll, arGast, stod, jag, partner, klar, skickar, topp, seat }: { rond: Rond; roll: Roll; arGast: boolean; stod: boolean; jag: Profil; partner: Profil; klar: () => void; skickar: boolean; topp: ReactNode; seat: Seat }) {
-  const [ark, setArk] = useState<"hjalp" | "nod" | "siffror" | null>(null);
-  const flik = "min-h-14 flex-1 rounded-2xl border-2 border-black px-1 text-lg font-semibold active:scale-[0.98]";
-  return (
-    <Skarm topp={topp} knappar={
-      <>
-        <button type="button" onClick={() => setArk("nod")} aria-label="Nödfraser" className="flex min-h-12 items-center justify-between rounded-2xl bg-kort px-4 text-base font-semibold whitespace-nowrap active:scale-[0.98]">
-          <span lang="fr">Tu peux répéter ?</span><span lang="fr">Comment on dit… ?</span><svg viewBox="0 0 24 24" className="size-5 shrink-0 fill-none stroke-current stroke-[2.5]" aria-hidden><path d="M6 15l6-6 6 6" /></svg>
-        </button>
-        <div className="flex gap-2">
-          <button type="button" className={`${flik} ${FARG[seat].fylld} border-transparent!`} onClick={() => setArk("hjalp")}>Hjälp</button>
-          <button type="button" className={flik} onClick={() => setArk("siffror")}>Siffror</button>
-          {arGast && <button type="button" className={`${flik} bg-black text-papper`} disabled={skickar} onClick={klar}>Vi är klara</button>}
-        </div>
-      </>
-    }>
-      <div className="flex items-end justify-between gap-3">
-        <Tur>{roll.titel}</Tur>
-        <span className="text-lg text-dov">{arGast ? `${partner.name} hälsar först` : "Du hälsar först"}</span>
-      </div>
-      {arGast ? (
-        <>
-          <p className="text-xl">{rond.plats}</p>
-          <div className={`rounded-3xl p-5 ${FARG[seat].ljus}`}>
-            <p className="mb-3 text-2xl">Högst <strong>{rond.budget} €</strong> för allt</p>
-            <p className="border-t border-black/15 pt-3 text-lg">Ni vill ha</p>
-            <ul className="mt-2 flex flex-col gap-3 text-2xl leading-snug font-semibold">
-              {[...new Set(rond.onskemal.map((o) => o.sv))].map((t) => <li key={t}>{t}</li>)}
-            </ul>
-          </div>
-        </>
-      ) : (
-        <ul>
-          {rond.meny.map((v) => (
-            <li key={v.id} className="flex items-baseline justify-between gap-3 border-b border-linje py-2.5 last:border-0">
-              <span>
-                <span lang="fr" className={`font-fr text-xl font-semibold ${v.slut ? "line-through" : ""}`}>{v.fr}</span>
-                {stod && <span className="block text-base text-dov">{v.sv}</span>}
-                {v.kategori === "dryck" && v.egenskaper.includes("mjolk") && <span className="block text-base font-semibold">innehåller mjölk</span>}
-                {v.slut && <span className="block text-base font-semibold text-a">slut i dag</span>}
-              </span>
-              <span className="text-xl font-semibold whitespace-nowrap tabular-nums">{v.pris} €</span>
-            </li>
-          ))}
-          <li className="pt-4 text-lg text-dov">{partner.name} trycker när ni är klara.</li>
-        </ul>
-      )}
-      {ark === "hjalp" && <Hjalp roll={roll} jag={jag} stang={() => setArk(null)} />}
-      {ark === "nod" && <Ark titel="Nödfraser" stang={() => setArk(null)}>{nodfraser.map((f) => <LjudRad key={f.id} fr={f.fr} sv={f.sv} ljud={f.ljud} />)}</Ark>}
-      {ark === "siffror" && (
-        <Ark titel="Siffror" stang={() => setArk(null)}>
-          <div className="grid grid-cols-2 gap-x-5">
-            {siffror.map((t) => (
-              <button key={t.tal} type="button" onClick={() => spela(t.fr)} className="flex min-h-12 items-center gap-3 border-b border-linje text-left text-xl">
-                <span className="w-7 text-right tabular-nums text-dov">{t.tal}</span><span lang="fr" className="font-fr font-semibold">{t.fr}</span>
-              </button>
-            ))}
-          </div>
-        </Ark>
-      )}
-    </Skarm>
-  );
-}
-
-/** Tre steg: svensk ledtråd → början av meningen → hela meningen med ljud. */
-function Hjalp({ roll, jag, stang }: { roll: Roll; jag: Profil; stang: () => void }) {
-  const [val, setVal] = useState<number | null>(null);
-  const [niva, setNiva] = useState(1);
-  if (val === null)
-    return (
-      <Ark titel="Vad vill du säga?" stang={stang}>
-        {roll.repliker.map((r, i) => (
-          <button key={r.ledtrad} type="button" onClick={() => { setVal(i); setNiva(1); }} className="block min-h-14 w-full border-b border-linje py-3 text-left text-xl last:border-0">{r.ledtrad}</button>
-        ))}
-      </Ark>
-    );
-  const r = roll.repliker[val];
-  const hel = resolveForm(r.fr, jag.form);
-  return (
-    <Ark titel="Hjälp" stang={stang}>
-      <div className="flex flex-col gap-5" aria-live="polite">
-        <p className="text-2xl leading-snug">{r.ledtrad}</p>
-        {niva === 2 && <Franska>{resolveForm(r.borjan, jag.form)}</Franska>}
-        {niva === 3 && <><Franska>{hel}</Franska><Ljud text={hel} /></>}
-        {niva < 3 && <Knapp onClick={() => setNiva(niva + 1)}>{niva === 1 ? "Visa början" : "Visa hela meningen"}</Knapp>}
-        <Knapp variant="tyst" onClick={() => setVal(null)}>Något annat</Knapp>
-      </div>
-    </Ark>
-  );
-}
-
-function SvarVy({ rond, arGast, klar, jagKlar, skickar, vanta, topp }: { rond: Rond; arGast: boolean; klar: (s: Svar) => void; jagKlar: boolean; skickar: boolean; vanta: string; topp: ReactNode }) {
-  const [antal, setAntal] = useState<Antal>({});
+function SvarVy({ rond, arGast, mycket, start, klar, jagKlar, skickar, vanta, topp }: { rond: Rond; arGast: boolean; mycket: boolean; start: Antal; klar: (s: Svar) => void; jagKlar: boolean; skickar: boolean; vanta: string; topp: ReactNode }) {
+  const [antal, setAntal] = useState<Antal>(start);
   const [summa, setSumma] = useState("");
   const andraAntal = (id: string, d: number) => setAntal((a) => ({ ...a, [id]: Math.min(4, Math.max(0, (a[id] ?? 0) + d)) }));
   const tomt = Object.values(antal).every((n) => n === 0);
@@ -383,7 +316,7 @@ function SvarVy({ rond, arGast, klar, jagKlar, skickar, vanta, topp }: { rond: R
       <ul>
         {rond.meny.map((v) => (
           <li key={v.id} className="flex items-center justify-between gap-3 border-b border-linje py-2 last:border-0">
-            <span lang="fr" className="font-fr text-xl font-semibold">{v.fr}</span>
+            <span><span lang="fr" className="font-fr text-xl font-semibold">{v.fr}</span>{mycket && <span className="block text-base text-dov">{v.sv}</span>}</span>
             <span className="flex items-center gap-3">
               <button type="button" className={k} aria-label={`Färre: ${v.fr}`} disabled={!antal[v.id]} onClick={() => andraAntal(v.id, -1)}>−</button>
               <span className="w-5 text-center text-2xl font-semibold tabular-nums">{antal[v.id] ?? 0}</span>
@@ -423,17 +356,12 @@ function ResultatVy({ rond, gast, personal, knapp, topp }: { rond: Rond; gast?: 
   );
 }
 
-const BETYG: { v: Betyg; text: string; klass: string }[] = [
-  { v: "satt", text: "Den satt", klass: "bg-b text-white" },
-  { v: "osaker", text: "Osäker", klass: "bg-b-ljus text-black" },
-  { v: "kunde_inte", text: "Kunde inte", klass: "bg-a-ljus text-black" },
-];
-
 function Betygsatt({ lektion, session, ga, jagKlar, partner, topp, skickar }: VyProps) {
   const [svar, setSvar] = useState<Record<string, Betyg>>({});
   const [fel, setFel] = useState<string | null>(null);
   const nr = Object.keys(svar).length;
-  const f = lektion.fraser[nr];
+  const fraser = traningsfraser(lektion, session.run_number).map((i) => lektion.fraser[i]);
+  const f = fraser[nr];
   const spara = async (alla: Record<string, Betyg>) => {
     setFel(null);
     const { error } = await db.rpc("save_ratings", { p_session: session.id, p_ratings: alla });
@@ -443,7 +371,7 @@ function Betygsatt({ lektion, session, ga, jagKlar, partner, topp, skickar }: Vy
   const valj = (v: Betyg) => {
     const alla = { ...svar, [f.id]: v };
     setSvar(alla);
-    if (Object.keys(alla).length === lektion.fraser.length) void spara(alla);
+    if (Object.keys(alla).length === fraser.length) void spara(alla);
   };
   if (!f || jagKlar)
     return (
@@ -454,7 +382,7 @@ function Betygsatt({ lektion, session, ga, jagKlar, partner, topp, skickar }: Vy
     );
   return (
     <Skarm topp={topp(false)} nyckel={f.id} knappar={BETYG.map((b) => <Knapp key={b.v} variant="egen" className={b.klass} onClick={() => valj(b.v)}>{b.text}</Knapp>)}>
-      <p className="text-lg text-dov">Hur gick det för dig? {nr + 1} av {lektion.fraser.length}</p>
+      <p className="text-lg text-dov">Hur gick det för dig? {nr + 1} av {fraser.length}</p>
       <div className="my-auto flex flex-col gap-4">
         <Franska>{f.fr}</Franska>
         <p className="text-2xl leading-snug">{f.sv}</p>

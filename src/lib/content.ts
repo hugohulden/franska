@@ -13,4 +13,6 @@ export const hittaLektion = (id: string) => lektioner.find((l) => l.id === id);
 const allaFraser = new Map<string, Fras>(
   [...nodfraser, ...lektioner.flatMap((l) => l.fraser)].map((f) => [f.id, f]),
 );
+/** En svensk situation att utgå från, för fraser som hör till en lektion. */
+export const hittaOvning = (id: string) => lektioner.flatMap((l) => l.fraser).find((f) => f.id === id)?.ovning[0];
 export const hittaFras = (id: string) => allaFraser.get(id);

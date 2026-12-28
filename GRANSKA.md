@@ -15,6 +15,17 @@ Tonen ska vara modern talad franska i Paris. När en fil är kontrollerad ändra
 | C'est combien, le croissant ? | Rätt ton till personal? |
 | Tu prends quoi ? – Un café. Et toi ? | Bör vara rätt i vardagen. Bekräfta gärna. |
 
+## Osäkra punkter i exempeldialogen och Mycket hjälp
+
+| Fras | Fråga |
+|---|---|
+| Qu'est-ce que vous avez comme boisson chaude sans lait ? | Naturligt, eller bara tydligt? Finns ett kortare sätt? |
+| Qu'est-ce que vous avez de sucré ? | Säger man så på ett café? |
+| D'accord. Alors un thé, s'il vous plaît. | Naturligt när man ändrar sig? |
+| D'accord, je prends ça. | Rätt ton till personal? |
+| Un thé à la menthe ? C'est quatre euros. | Rimligt sätt för servitören att föreslå något med pris? |
+| Vous avez autre chose ? | Tydligt att man vill ha ett alternativ, inte något mer? |
+
 ## Osäkra punkter i nödfraserna
 
 | Fras | Fråga |

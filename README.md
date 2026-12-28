@@ -1,6 +1,6 @@
 # Franska för två
 
-Webbapp där två svenskar lär sig franska genom att prata med varandra. Etapp 2: lektion 3, Beställa på café.
+Webbapp där två svenskar lär sig franska genom att prata med varandra. Hittills finns lektion 3, Beställa på café, och egen övning med FSRS.
 
 - **Sätta upp appen:** [KOM-IGANG.md](KOM-IGANG.md)
 - **Franska att granska:** [GRANSKA.md](GRANSKA.md)

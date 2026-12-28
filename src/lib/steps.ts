@@ -7,9 +7,9 @@ export type Fas = "redo" | "uppvarmning" | "fraser" | "genomgang1" | "uppdrag1" 
 /** Sekunder per fas. Faser utan tid har ingen klocka. */
 export const FASTID: Partial<Record<Fas, number>> = {
   uppvarmning: 120,
-  fraser: 240,
-  uppdrag1: 300,
-  uppdrag2: 180,
+  fraser: 210,
+  uppdrag1: 270,
+  uppdrag2: 240,
   avslut: 60,
 };
 export const FASNAMN: Record<Fas, string> = {
@@ -29,6 +29,7 @@ export type Steg = { fas: Fas } & (
   | { typ: "tips" }
   | { typ: "lyssna"; index: number }
   | { typ: "anvand"; index: number; talar: Seat; ovning: 0 | 1 }
+  | { typ: "dialog"; gast: Seat }
   | { typ: "roll"; rond: 0 | 1; gast: Seat }
   | { typ: "uppdrag"; rond: 0 | 1; gast: Seat }
   | { typ: "svar"; rond: 0 | 1; gast: Seat }
@@ -36,19 +37,27 @@ export type Steg = { fas: Fas } & (
   | { typ: "betyg" }
 );
 
+/** Första och andra gången tränas hälften av fraserna var. Tredje gången alla, sedan börjar det om. */
+export function traningsfraser(lektion: Lektion, korning: number): number[] {
+  const alla = lektion.fraser.map((_, i) => i);
+  const ids = lektion.omgangar[korning % 3];
+  return ids ? alla.filter((i) => ids.includes(lektion.fraser[i].id)) : alla;
+}
+
 /** Båda mobilerna räknar fram exakt samma lista. Databasen håller bara reda på numret. */
-export function byggSteg(lektion: Lektion, starter: Seat, warmup: string[]): Steg[] {
+export function byggSteg(lektion: Lektion, starter: Seat, warmup: string[], korning: number): Steg[] {
   const steg: Steg[] = [{ fas: "redo", typ: "redo" }];
   warmup.forEach((frasId, i) =>
     steg.push({ fas: "uppvarmning", typ: "forhor", frasId, fragar: i % 2 === 0 ? starter : andra(starter) }),
   );
   steg.push({ fas: "fraser", typ: "tips" });
-  lektion.fraser.forEach((_, index) => {
-    const forst = index % 2 === 0 ? starter : andra(starter);
+  traningsfraser(lektion, korning).forEach((index, plats) => {
+    const forst = plats % 2 === 0 ? starter : andra(starter);
     steg.push({ fas: "fraser", typ: "lyssna", index });
     steg.push({ fas: "fraser", typ: "anvand", index, talar: forst, ovning: 0 });
     steg.push({ fas: "fraser", typ: "anvand", index, talar: andra(forst), ovning: 1 });
   });
+  steg.push({ fas: "fraser", typ: "dialog", gast: starter });
   for (const rond of [0, 1] as const) {
     const gast = rond === 0 ? starter : andra(starter);
     const spel: Fas = rond === 0 ? "uppdrag1" : "uppdrag2";
@@ -61,7 +70,7 @@ export function byggSteg(lektion: Lektion, starter: Seat, warmup: string[]): Ste
 
 /** Steg där båda måste trycka innan lektionen går vidare. */
 export const kraverBada = (s: Steg) =>
-  s.typ === "redo" || s.typ === "lyssna" || s.typ === "tips" || s.typ === "roll" || s.typ === "svar" || s.typ === "betyg";
+  s.typ === "redo" || s.typ === "lyssna" || s.typ === "tips" || s.typ === "dialog" || s.typ === "roll" || s.typ === "svar" || s.typ === "betyg";
 
 const VIKT = { kunde_inte: 3, osaker: 2, satt: 0 } as const;
 export type Betyg = keyof typeof VIKT;

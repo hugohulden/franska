@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lektioner, nodfraser, siffror, hittaFras } from "../../src/lib/content";
 import { bedom, forslag, losningar, summera, type Antal } from "../../src/lib/order";
-import { byggSteg, valjUppvarmning } from "../../src/lib/steps";
+import { byggSteg, traningsfraser, valjUppvarmning } from "../../src/lib/steps";
 import { raknaStreak } from "../../src/lib/streak";
 import { resolveForm } from "../../src/lib/form";
 
@@ -40,7 +40,22 @@ for (const l of lektioner)
     );
 
 describe("steg", () => {
-  const steg = byggSteg(lektioner[0], "a", ["x", "y"]);
+  const steg = byggSteg(lektioner[0], "a", ["x", "y"], 2);
+  it("tränar hälften av fraserna första gången, resten andra och alla tredje", () => {
+    for (const l of lektioner) {
+      const [a, b, c] = [0, 1, 2].map((k) => traningsfraser(l, k));
+      expect(a.length).toBeLessThanOrEqual(3);
+      expect([...a, ...b].sort()).toEqual(l.fraser.map((_, i) => i));
+      expect(c).toHaveLength(l.fraser.length);
+    }
+  });
+  it("servitören får hjälp att förstå allt gästens guide kan säga", () => {
+    for (const { uppdrag: u } of lektioner) {
+      const kanda = [...u.personal.guide.kanHora.map((r) => r.fr), ...u.gast.guide.snabba.map((r) => r.fr)];
+      for (const o of u.varianter.flatMap((v) => v.ronder.flatMap((r) => r.onskemal)))
+        if (!o.vara) expect(kanda.map((x) => x.replace(" sans lait", ""))).toContain(o.fraga.fr.replace(" sans lait", ""));
+    }
+  });
   it("byter roller mellan ronderna", () => {
     const g = steg.filter((s) => s.typ === "uppdrag").map((s) => s.gast);
     expect(g).toEqual(["a", "b"]);

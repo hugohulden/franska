@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { Fras } from "../lib/schema";
-import type { Seat } from "../lib/steps";
+import type { Betyg, Seat } from "../lib/steps";
 import { spela } from "../lib/audio";
 
 export const FARG: Record<Seat, { fylld: string; ljus: string; text: string }> = {
@@ -110,6 +110,14 @@ export function Ark({ titel, stang, children }: { titel: string; stang: () => vo
     </dialog>
   );
 }
+
+export const Tur = ({ children }: { children: ReactNode }) => <h1 className="font-fr text-5xl leading-none font-extrabold tracking-tight">{children}</h1>;
+
+export const BETYG: { v: Betyg; text: string; klass: string }[] = [
+  { v: "satt", text: "Den satt", klass: "bg-b text-white" },
+  { v: "osaker", text: "Osäker", klass: "bg-b-ljus text-black" },
+  { v: "kunde_inte", text: "Kunde inte", klass: "bg-a-ljus text-black" },
+];
 
 export const Fel = ({ text }: { text: string | null }) =>
   text ? <p role="alert" className="rounded-xl bg-a-ljus px-4 py-3 text-lg text-a">{text}</p> : null;

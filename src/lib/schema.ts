@@ -37,8 +37,12 @@ const vara = z.strictObject({
   slut: z.boolean(),
 });
 
+const rad = z.strictObject({ fr, sv });
+
 const onskemal = z.strictObject({
   sv,
+  /** Färdig mening för den som har Mycket hjälp. */
+  fraga: rad,
   vara: z.string().optional(),
   kategori: kategori.optional(),
   har: z.array(egenskap).optional(),
@@ -54,7 +58,9 @@ const rond = z.strictObject({
 });
 
 const replik = z.strictObject({ ledtrad: sv, borjan: fr, fr });
-const roll = z.strictObject({ titel: sv, uppgift: sv, repliker: z.array(replik).min(3) });
+const guide = z.strictObject({ start: rad, slut: z.array(rad).min(1), snabba: z.array(rad).min(1) });
+const roll = z.strictObject({ titel: sv, uppgift: sv, repliker: z.array(replik).min(3), guide });
+const personalroll = roll.extend({ guide: guide.extend({ kanHora: z.array(rad).min(1) }) });
 
 export const lektionSchema = z.strictObject({
   id: z.string().regex(/^\d{2}-[a-z0-9-]+$/),
@@ -64,6 +70,8 @@ export const lektionSchema = z.strictObject({
   granskad,
   beskrivning: sv,
   fraser: z.array(lektionsfras).min(5).max(6),
+  /** Vilka fraser som är nya första och andra gången. Tredje gången tränas alla. */
+  omgangar: z.tuple([z.array(z.string()).min(2).max(3), z.array(z.string()).min(2).max(3)]),
   uttalstips: z.strictObject({
     rubrik: sv,
     text: sv,
@@ -72,7 +80,8 @@ export const lektionSchema = z.strictObject({
   uppdrag: z.strictObject({
     typ: z.literal("bestallning"),
     gast: roll,
-    personal: roll,
+    personal: personalroll,
+    dialog: z.array(rad.extend({ vem: z.enum(["gast", "personal"]) })).min(4),
     varianter: z.array(z.strictObject({ id: z.string(), ronder: z.tuple([rond, rond]) })).min(2),
   }),
 });
@@ -87,4 +96,6 @@ export type Rond = z.infer<typeof rond>;
 export type Vara = z.infer<typeof vara>;
 export type Onskemal = z.infer<typeof onskemal>;
 export type Roll = z.infer<typeof roll>;
+export type Personalroll = z.infer<typeof personalroll>;
+export type Rad = z.infer<typeof rad>;
 export type Replik = z.infer<typeof replik>;

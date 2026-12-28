@@ -217,7 +217,41 @@
           "borjan": "C'est tout. Ça…",
           "fr": "C'est tout, merci. Ça fait combien ?"
         }
-      ]
+      ],
+      "guide": {
+        "start": {
+          "fr": "Bonjour !",
+          "sv": "Hej!"
+        },
+        "slut": [
+          {
+            "fr": "C'est tout, merci. Ça fait combien ?",
+            "sv": "Det var allt, tack. Hur mycket blir det?"
+          },
+          {
+            "fr": "Voilà. Merci, au revoir !",
+            "sv": "Varsågod. Tack, hej då!"
+          }
+        ],
+        "snabba": [
+          {
+            "fr": "D'accord, je prends ça.",
+            "sv": "Okej, jag tar det."
+          },
+          {
+            "fr": "Deux, s'il vous plaît.",
+            "sv": "Två, tack."
+          },
+          {
+            "fr": "Vous avez autre chose ?",
+            "sv": "Har ni något annat?"
+          },
+          {
+            "fr": "C'est combien ?",
+            "sv": "Vad kostar det?"
+          }
+        ]
+      }
     },
     "personal": {
       "titel": "Servitör",
@@ -263,7 +297,55 @@
           "borjan": "Ça fait…",
           "fr": "Ça fait douze euros, s'il vous plaît."
         }
-      ]
+      ],
+      "guide": {
+        "start": {
+          "fr": "Bonjour ! Vous désirez ?",
+          "sv": "Hej! Vad önskas?"
+        },
+        "slut": [
+          {
+            "fr": "Merci, bonne journée !",
+            "sv": "Tack, ha en bra dag!"
+          }
+        ],
+        "snabba": [
+          {
+            "fr": "Vous désirez autre chose ?",
+            "sv": "Önskas något mer?"
+          }
+        ],
+        "kanHora": [
+          {
+            "fr": "Qu'est-ce que vous avez comme boisson chaude sans lait ?",
+            "sv": "Vad har ni för varm dryck utan mjölk?"
+          },
+          {
+            "fr": "Qu'est-ce que vous avez comme boisson fraîche ?",
+            "sv": "Vad har ni för kall dryck?"
+          },
+          {
+            "fr": "Qu'est-ce que vous avez de sucré ?",
+            "sv": "Vad har ni för sött?"
+          },
+          {
+            "fr": "Vous avez des sandwichs ou des salades ?",
+            "sv": "Har ni smörgåsar eller sallader?"
+          },
+          {
+            "fr": "Il y a du lait dedans ?",
+            "sv": "Är det mjölk i?"
+          },
+          {
+            "fr": "Vous avez autre chose ?",
+            "sv": "Har ni något annat?"
+          },
+          {
+            "fr": "Deux, s'il vous plaît.",
+            "sv": "Två, tack."
+          }
+        ]
+      }
     },
     "varianter": [
       {
@@ -275,7 +357,11 @@
             "onskemal": [
               {
                 "sv": "En kaffe med mjölk till dig",
-                "vara": "creme"
+                "vara": "creme",
+                "fraga": {
+                  "fr": "Je voudrais un café crème, s'il vous plaît.",
+                  "sv": "Jag skulle vilja ha en kaffe med mjölk, tack."
+                }
               },
               {
                 "sv": "En varm dryck utan mjölk till Camille",
@@ -285,14 +371,22 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson chaude sans lait ?",
+                  "sv": "Vad har ni för varm dryck utan mjölk?"
+                }
               },
               {
                 "sv": "Något sött som ni kan dela",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               }
             ],
             "meny": [
@@ -402,28 +496,44 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson chaude sans lait ?",
+                  "sv": "Vad har ni för varm dryck utan mjölk?"
+                }
               },
               {
                 "sv": "En kall dryck till Camille",
                 "kategori": "dryck",
                 "har": [
                   "kall"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson fraîche ?",
+                  "sv": "Vad har ni för kall dryck?"
+                }
               },
               {
                 "sv": "Något sött till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               },
               {
                 "sv": "Något sött till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               }
             ],
             "meny": [
@@ -536,28 +646,44 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson fraîche sans lait ?",
+                  "sv": "Vad har ni för kall dryck utan mjölk?"
+                }
               },
               {
                 "sv": "En varm dryck till Camille",
                 "kategori": "dryck",
                 "har": [
                   "varm"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson chaude ?",
+                  "sv": "Vad har ni för varm dryck?"
+                }
               },
               {
                 "sv": "Något mättande till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "mattande"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Vous avez des sandwichs ou des salades ?",
+                  "sv": "Har ni smörgåsar eller sallader?"
+                }
               },
               {
                 "sv": "Något mättande till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "mattande"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Vous avez des sandwichs ou des salades ?",
+                  "sv": "Har ni smörgåsar eller sallader?"
+                }
               }
             ],
             "meny": [
@@ -667,7 +793,11 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson fraîche sans lait ?",
+                  "sv": "Vad har ni för kall dryck utan mjölk?"
+                }
               },
               {
                 "sv": "Något kallt att dricka utan mjölk till er var (två saker)",
@@ -677,14 +807,22 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson fraîche sans lait ?",
+                  "sv": "Vad har ni för kall dryck utan mjölk?"
+                }
               },
               {
                 "sv": "En sallad eller smörgås att dela",
                 "kategori": "mat",
                 "har": [
                   "mattande"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Vous avez des sandwichs ou des salades ?",
+                  "sv": "Har ni smörgåsar eller sallader?"
+                }
               }
             ],
             "meny": [
@@ -797,25 +935,41 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson chaude sans lait ?",
+                  "sv": "Vad har ni för varm dryck utan mjölk?"
+                }
               },
               {
                 "sv": "En varm choklad till Camille",
-                "vara": "choco"
+                "vara": "choco",
+                "fraga": {
+                  "fr": "Je voudrais un chocolat chaud, s'il vous plaît.",
+                  "sv": "Jag skulle vilja ha en varm choklad, tack."
+                }
               },
               {
                 "sv": "Något sött till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               },
               {
                 "sv": "Något sött till er var (två saker)",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               }
             ],
             "meny": [
@@ -922,7 +1076,11 @@
                 "kategori": "dryck",
                 "har": [
                   "kall"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson fraîche ?",
+                  "sv": "Vad har ni för kall dryck?"
+                }
               },
               {
                 "sv": "En varm dryck utan mjölk till Camille",
@@ -932,18 +1090,30 @@
                 ],
                 "inte": [
                   "mjolk"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez comme boisson chaude sans lait ?",
+                  "sv": "Vad har ni för varm dryck utan mjölk?"
+                }
               },
               {
                 "sv": "En varm smörgås med ost och skinka till dig",
-                "vara": "croque"
+                "vara": "croque",
+                "fraga": {
+                  "fr": "Je voudrais un croque-monsieur, s'il vous plaît.",
+                  "sv": "Jag skulle vilja ha en varm ost- och skinksmörgås, tack."
+                }
               },
               {
                 "sv": "Något sött till Camille",
                 "kategori": "mat",
                 "har": [
                   "sott"
-                ]
+                ],
+                "fraga": {
+                  "fr": "Qu'est-ce que vous avez de sucré ?",
+                  "sv": "Vad har ni för sött?"
+                }
               }
             ],
             "meny": [
@@ -1052,6 +1222,70 @@
           }
         ]
       }
+    ],
+    "dialog": [
+      {
+        "vem": "personal",
+        "fr": "Bonjour ! Vous désirez ?",
+        "sv": "Hej! Vad önskas?"
+      },
+      {
+        "vem": "gast",
+        "fr": "Bonjour, je voudrais un café crème, s'il vous plaît.",
+        "sv": "Hej, jag skulle vilja ha en kaffe med mjölk, tack."
+      },
+      {
+        "vem": "personal",
+        "fr": "Très bien. Vous désirez autre chose ?",
+        "sv": "Absolut. Önskas något mer?"
+      },
+      {
+        "vem": "gast",
+        "fr": "Oui, un chocolat chaud. Il y a du lait dedans ?",
+        "sv": "Ja, en varm choklad. Är det mjölk i den?"
+      },
+      {
+        "vem": "personal",
+        "fr": "Oui, il y a du lait dedans.",
+        "sv": "Ja, det är mjölk i den."
+      },
+      {
+        "vem": "gast",
+        "fr": "D'accord. Alors un thé, s'il vous plaît.",
+        "sv": "Okej. Då tar jag ett te, tack."
+      },
+      {
+        "vem": "personal",
+        "fr": "Très bien. C'est tout ?",
+        "sv": "Absolut. Var det allt?"
+      },
+      {
+        "vem": "gast",
+        "fr": "Oui, c'est tout. Ça fait combien ?",
+        "sv": "Ja, det var allt. Hur mycket blir det?"
+      },
+      {
+        "vem": "personal",
+        "fr": "Ça fait neuf euros, s'il vous plaît.",
+        "sv": "Det blir nio euro, tack."
+      },
+      {
+        "vem": "gast",
+        "fr": "Voilà. Merci, au revoir !",
+        "sv": "Varsågod. Tack, hej då!"
+      }
     ]
-  }
+  },
+  "omgangar": [
+    [
+      "cafe-je-voudrais",
+      "cafe-autre-chose",
+      "cafe-ca-fait-combien"
+    ],
+    [
+      "cafe-tu-prends-quoi",
+      "cafe-lait-dedans",
+      "cafe-addition"
+    ]
+  ]
 }

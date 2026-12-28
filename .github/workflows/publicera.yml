@@ -24,7 +24,7 @@ jobs:
         continue-on-error: true
         run: |
           . ./.env.production
-          for t in lesson_sessions practice_days; do
+          for t in lesson_sessions practice_days review_cards; do
             echo "tabell $t: $(curl -sS -m 20 -H "apikey: $NEXT_PUBLIC_SUPABASE_KEY" "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/$t?select=*&limit=1")"
           done
           curl -sS -m 20 -H "apikey: $NEXT_PUBLIC_SUPABASE_KEY" "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/settings" | jq -c '"inloggning:", {disable_signup, mailer_autoconfirm}'
@@ -33,7 +33,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-      - run: touch out/.nojekyll
+          NEXT_PUBLIC_VERSION: ${{ github.sha }}
+      - run: touch out/.nojekyll && echo '${{ github.sha }}' > out/version.txt
       - uses: actions/upload-pages-artifact@v3
         with: { path: out }
       - id: pages

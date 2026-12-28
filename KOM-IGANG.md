@@ -16,6 +16,7 @@ Gör stegen i ordning, helst på en dator. Knapparna kan ha bytt namn sedan guid
 3. Klistra in allt och tryck **Run**. Det ska stå *Success. No rows returned*.
    Om Supabase varnar för att köra frågan beror det på att den skapar säkerhetsregler. Fortsätt.
    Kör filen bara en gång.
+4. Gör likadant med `supabase/migrations/20261229000000_egen_ovning.sql`.
 
 ## 3. Stäng av bekräftelsemejl
 1. Gå till **Authentication**, sedan **Sign In / Providers**, och öppna **Email**.

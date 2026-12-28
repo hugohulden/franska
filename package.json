@@ -7,7 +7,7 @@
     "build": "next build",
     "test": "vitest run tests/unit",
     "test:db": "vitest run tests/db",
-    "test:e2e": "next build && node tests/e2e/lektion.cjs"
+    "test:e2e": "NEXT_PUBLIC_VERSION=aaaaaaa next build && node tests/e2e/lektion.cjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -26,6 +26,7 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7"
   },
   "private": true
