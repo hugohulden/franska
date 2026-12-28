@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-fr: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-papper: #f7f1e6;
+  --color-kort: #fffbf3;
+  --color-linje: #ddd1bd;
+  --color-black: #2a2320;
+  --color-dov: #665a50;
+  /* Varsin färg: a = vinröd, b = petrol. */
+  --color-a: #842f49;
+  --color-a-ljus: #f1dcdc;
+  --color-b: #1d5661;
+  --color-b-ljus: #d6e5e4;
+}
+
+html, body { height: 100%; background: var(--color-papper); color: var(--color-black); overscroll-behavior: none; }
+body { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .in { animation: in 0.28s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .ark { animation: ark 0.22s ease-out; }
+  @keyframes ark { from { transform: translateY(40px); opacity: 0; } }
+}

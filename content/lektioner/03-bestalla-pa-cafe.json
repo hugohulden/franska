@@ -1,0 +1,1057 @@
+{
+  "id": "03-bestalla-pa-cafe",
+  "nummer": 3,
+  "titel": "Beställa på café",
+  "titelFr": "Au café",
+  "granskad": "nej",
+  "beskrivning": "Beställ, fråga vad som är i och betala.",
+  "fraser": [
+    {
+      "id": "cafe-tu-prends-quoi",
+      "fr": "Tu prends quoi ?",
+      "sv": "Vad tar du?",
+      "nar": "När ni läser menyn tillsammans.",
+      "tilltal": "tu",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Un café. Et toi ?",
+        "sv": "En kaffe. Och du?"
+      },
+      "uttal": "ty prang KWA – ”ds” hörs inte.",
+      "ovning": [
+        "Ni sitter med menyn. Fråga vad din partner tar.",
+        "Du vill veta vad din partner ska dricka. Fråga."
+      ]
+    },
+    {
+      "id": "cafe-je-voudrais",
+      "fr": "Bonjour, je voudrais un café crème, s'il vous plaît.",
+      "sv": "Hej, jag skulle vilja ha en kaffe med mjölk, tack.",
+      "nar": "När du beställer. Börja alltid med ”Bonjour”.",
+      "tilltal": "vous",
+      "ton": "artig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Très bien. Autre chose ?",
+        "sv": "Absolut. Något mer?"
+      },
+      "uttal": "bång-ZJOR, zjö vo-DRÄ äng ka-FE KRÄM, sil vo PLÄ.",
+      "ovning": [
+        "Beställ en kaffe med mjölk av servitören.",
+        "Beställ något annat: byt ut sista delen."
+      ],
+      "monster": {
+        "mall": "Je voudrais …",
+        "delar": [
+          {
+            "fr": "un café crème",
+            "sv": "en kaffe med mjölk"
+          },
+          {
+            "fr": "un thé",
+            "sv": "ett te"
+          },
+          {
+            "fr": "un jus d'orange",
+            "sv": "en apelsinjuice"
+          },
+          {
+            "fr": "un croissant",
+            "sv": "en croissant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cafe-autre-chose",
+      "fr": "Vous désirez autre chose ?",
+      "sv": "Önskas något mer?",
+      "nar": "Personalen frågar det när du har beställt. Du behöver mest förstå den.",
+      "tilltal": "vous",
+      "ton": "artig",
+      "sagsAv": "personal",
+      "svar": {
+        "fr": "Non merci, c'est tout.",
+        "sv": "Nej tack, det var allt."
+      },
+      "uttal": "vo de-zi-RE å-trö SJÅZ – z som i engelska ”zoo”.",
+      "ovning": [
+        "Du är servitör. Fråga om gästen vill ha något mer.",
+        "Du är servitör. Gästen har bara beställt kaffe. Fråga om det ska vara något mer."
+      ]
+    },
+    {
+      "id": "cafe-lait-dedans",
+      "fr": "Il y a du lait dedans ?",
+      "sv": "Är det mjölk i?",
+      "nar": "När du vill veta vad något innehåller.",
+      "tilltal": "neutral",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Non, il n'y a pas de lait.",
+        "sv": "Nej, det är ingen mjölk i."
+      },
+      "uttal": "il ja dy LÄ dö-DANG – i snabbt tal hörs ofta bara ”ja dy lä”.",
+      "ovning": [
+        "Peka på något på menyn och fråga om det är mjölk i.",
+        "Fråga om det är något annat i: byt ut ”lait”."
+      ],
+      "monster": {
+        "mall": "Il y a … dedans ?",
+        "delar": [
+          {
+            "fr": "du lait",
+            "sv": "mjölk"
+          },
+          {
+            "fr": "du sucre",
+            "sv": "socker"
+          },
+          {
+            "fr": "du jambon",
+            "sv": "skinka"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cafe-ca-fait-combien",
+      "fr": "Ça fait combien ?",
+      "sv": "Hur mycket blir det?",
+      "nar": "När du vill veta vad allt kostar.",
+      "tilltal": "neutral",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Ça fait douze euros.",
+        "sv": "Det blir tolv euro."
+      },
+      "uttal": "sa fä kång-BJÄNG.",
+      "ovning": [
+        "Du ska betala. Fråga hur mycket det blir.",
+        "Ni har beställt två kaffe. Fråga vad det kostar."
+      ]
+    },
+    {
+      "id": "cafe-addition",
+      "fr": "L'addition, s'il vous plaît.",
+      "sv": "Notan, tack.",
+      "nar": "När ni är klara. På café i Frankrike får du ofta be om notan själv.",
+      "tilltal": "vous",
+      "ton": "artig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Oui, tout de suite.",
+        "sv": "Ja, genast."
+      },
+      "uttal": "la-dis-JÅNG, sil vo PLÄ – säg s och j var för sig.",
+      "ovning": [
+        "Ni är klara och vill gå. Få servitörens uppmärksamhet och be om notan.",
+        "Be om notan, nu utan att titta på mobilen."
+      ]
+    }
+  ],
+  "uttalstips": {
+    "rubrik": "Slutet hörs sällan",
+    "text": "Sista konsonanten i ett ord är ofta tyst. Säg orden efter varandra. I uttalshjälpen betyder ”ng” att ljudet går genom näsan, och ”zj” är ett sj-ljud med röst.",
+    "exempel": [
+      {
+        "fr": "je voudrais",
+        "ljud": "voDRÄ, inte ”vodräs”"
+      },
+      {
+        "fr": "du lait",
+        "ljud": "LÄ, inte ”lajt”"
+      },
+      {
+        "fr": "s'il vous plaît",
+        "ljud": "PLÄ, inte ”plajt”"
+      }
+    ]
+  },
+  "uppdrag": {
+    "typ": "bestallning",
+    "gast": {
+      "titel": "Gäst",
+      "uppgift": "Beställ så att alla önskemål uppfylls och budgeten håller. Du ser inte menyn, så du måste fråga.",
+      "repliker": [
+        {
+          "ledtrad": "Hälsa och säg vad du vill ha.",
+          "borjan": "Bonjour, je voudrais…",
+          "fr": "Bonjour, je voudrais un café crème, s'il vous plaît."
+        },
+        {
+          "ledtrad": "Fråga om de har något, till exempel te.",
+          "borjan": "Vous avez…",
+          "fr": "Vous avez du thé ?"
+        },
+        {
+          "ledtrad": "Fråga vad det finns att äta.",
+          "borjan": "Qu'est-ce que vous avez…",
+          "fr": "Qu'est-ce que vous avez à manger ?"
+        },
+        {
+          "ledtrad": "Fråga om det är mjölk i.",
+          "borjan": "Il y a…",
+          "fr": "Il y a du lait dedans ?"
+        },
+        {
+          "ledtrad": "Fråga vad en sak kostar.",
+          "borjan": "C'est…",
+          "fr": "C'est combien, le croissant ?"
+        },
+        {
+          "ledtrad": "Ta det som föreslogs.",
+          "borjan": "D'accord, je…",
+          "fr": "D'accord, je vais prendre ça."
+        },
+        {
+          "ledtrad": "Säg nej tack, det blir för dyrt.",
+          "borjan": "Non merci, c'est…",
+          "fr": "Non merci, c'est un peu cher."
+        },
+        {
+          "ledtrad": "Säg att det var allt och fråga vad det blir.",
+          "borjan": "C'est tout. Ça…",
+          "fr": "C'est tout, merci. Ça fait combien ?"
+        }
+      ]
+    },
+    "personal": {
+      "titel": "Servitör",
+      "uppgift": "Ta emot beställningen. Bara du ser menyn, priserna och vad som är slut. Räkna ihop summan på slutet.",
+      "repliker": [
+        {
+          "ledtrad": "Hälsa och fråga vad gästen vill ha.",
+          "borjan": "Bonjour ! Vous…",
+          "fr": "Bonjour ! Vous désirez ?"
+        },
+        {
+          "ledtrad": "Säg vad ni har.",
+          "borjan": "On a…",
+          "fr": "On a des croissants et de la tarte aux pommes."
+        },
+        {
+          "ledtrad": "Säg att något är slut.",
+          "borjan": "{Désolé|Désolée}, il n'y en…",
+          "fr": "{Désolé|Désolée}, il n'y en a plus."
+        },
+        {
+          "ledtrad": "Säg att det är mjölk i.",
+          "borjan": "Oui, il y a…",
+          "fr": "Oui, il y a du lait dedans."
+        },
+        {
+          "ledtrad": "Säg att det inte är mjölk i.",
+          "borjan": "Non, il n'y a pas…",
+          "fr": "Non, il n'y a pas de lait."
+        },
+        {
+          "ledtrad": "Säg vad det kostar.",
+          "borjan": "C'est…",
+          "fr": "C'est trois euros."
+        },
+        {
+          "ledtrad": "Fråga om det ska vara något mer.",
+          "borjan": "Vous désirez…",
+          "fr": "Vous désirez autre chose ?"
+        },
+        {
+          "ledtrad": "Säg vad allt kostar.",
+          "borjan": "Ça fait…",
+          "fr": "Ça fait douze euros, s'il vous plaît."
+        }
+      ]
+    },
+    "varianter": [
+      {
+        "id": "kanalen",
+        "ronder": [
+          {
+            "plats": "Ett litet café vid Canal Saint-Martin i Paris. Du beställer åt dig och din kompis Camille.",
+            "budget": 15,
+            "onskemal": [
+              {
+                "sv": "En kaffe med mjölk till dig",
+                "vara": "creme"
+              },
+              {
+                "sv": "En varm dryck utan mjölk till Camille",
+                "kategori": "dryck",
+                "har": [
+                  "varm"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "Något sött som ni kan dela",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": false
+              },
+              {
+                "id": "creme",
+                "fr": "un café crème",
+                "sv": "en kaffe med varm mjölk",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "the",
+                "fr": "un thé",
+                "sv": "ett te",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm"
+                ],
+                "slut": true
+              },
+              {
+                "id": "choco",
+                "fr": "un chocolat chaud",
+                "sv": "en varm choklad",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croissant",
+                "fr": "un croissant",
+                "sv": "en croissant",
+                "pris": 2,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": true
+              },
+              {
+                "id": "tarte",
+                "fr": "une part de tarte aux pommes",
+                "sv": "en bit äppelpaj",
+                "pris": 8,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "pain",
+                "fr": "un pain au chocolat",
+                "sv": "ett chokladbröd",
+                "pris": 3,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jambon",
+                "fr": "un sandwich jambon-beurre",
+                "sv": "en baguette med skinka och smör",
+                "pris": 7,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              }
+            ]
+          },
+          {
+            "plats": "Samma café, nästa dag. Nu är det kallare ute, och menyn är ändrad.",
+            "budget": 14,
+            "onskemal": [
+              {
+                "sv": "En varm dryck utan mjölk till dig",
+                "kategori": "dryck",
+                "har": [
+                  "varm"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "En kall dryck till Camille",
+                "kategori": "dryck",
+                "har": [
+                  "kall"
+                ]
+              },
+              {
+                "sv": "Något sött till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              },
+              {
+                "sv": "Något sött till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": true
+              },
+              {
+                "id": "menthe",
+                "fr": "un thé à la menthe",
+                "sv": "ett myntate",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm"
+                ],
+                "slut": false
+              },
+              {
+                "id": "choco",
+                "fr": "un chocolat chaud",
+                "sv": "en varm choklad",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jus",
+                "fr": "un jus d'orange",
+                "sv": "en apelsinjuice",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "eau",
+                "fr": "une eau gazeuse",
+                "sv": "ett kolsyrat vatten",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croissant",
+                "fr": "un croissant",
+                "sv": "en croissant",
+                "pris": 2,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "pain",
+                "fr": "un pain au chocolat",
+                "sv": "ett chokladbröd",
+                "pris": 3,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": true
+              },
+              {
+                "id": "tarte",
+                "fr": "une part de tarte aux pommes",
+                "sv": "en bit äppelpaj",
+                "pris": 7,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "efter-lopningen",
+        "ronder": [
+          {
+            "plats": "Ni har sprungit i Jardin du Luxembourg och är hungriga. Du beställer åt dig och din kompis Camille.",
+            "budget": 20,
+            "onskemal": [
+              {
+                "sv": "Något kallt att dricka till dig, utan mjölk",
+                "kategori": "dryck",
+                "har": [
+                  "kall"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "En varm dryck till Camille",
+                "kategori": "dryck",
+                "har": [
+                  "varm"
+                ]
+              },
+              {
+                "sv": "Något mättande till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "mattande"
+                ]
+              },
+              {
+                "sv": "Något mättande till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "mattande"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 2,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": false
+              },
+              {
+                "id": "creme",
+                "fr": "un café crème",
+                "sv": "en kaffe med varm mjölk",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jus",
+                "fr": "un jus d'orange",
+                "sv": "en apelsinjuice",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": true
+              },
+              {
+                "id": "milkshake",
+                "fr": "un milk-shake",
+                "sv": "en milkshake",
+                "pris": 6,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "eau",
+                "fr": "une eau gazeuse",
+                "sv": "ett kolsyrat vatten",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jambon",
+                "fr": "un sandwich jambon-beurre",
+                "sv": "en baguette med skinka och smör",
+                "pris": 6,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croque",
+                "fr": "un croque-monsieur",
+                "sv": "en varm ost- och skinksmörgås",
+                "pris": 9,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              },
+              {
+                "id": "salade",
+                "fr": "une salade",
+                "sv": "en sallad",
+                "pris": 8,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": true
+              }
+            ]
+          },
+          {
+            "plats": "Ett annat café efter nästa löprunda. Den här gången är ni mest törstiga.",
+            "budget": 16,
+            "onskemal": [
+              {
+                "sv": "Något kallt att dricka utan mjölk till er var (två saker)",
+                "kategori": "dryck",
+                "har": [
+                  "kall"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "Något kallt att dricka utan mjölk till er var (två saker)",
+                "kategori": "dryck",
+                "har": [
+                  "kall"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "En sallad eller smörgås att dela",
+                "kategori": "mat",
+                "har": [
+                  "mattande"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "jus",
+                "fr": "un jus d'orange",
+                "sv": "en apelsinjuice",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "citron",
+                "fr": "une citronnade",
+                "sv": "en lemonad",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "eau",
+                "fr": "une eau gazeuse",
+                "sv": "ett kolsyrat vatten",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": true
+              },
+              {
+                "id": "milkshake",
+                "fr": "un milk-shake",
+                "sv": "en milkshake",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 2,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jambon",
+                "fr": "un sandwich jambon-beurre",
+                "sv": "en baguette med skinka och smör",
+                "pris": 6,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": true
+              },
+              {
+                "id": "croque",
+                "fr": "un croque-monsieur",
+                "sv": "en varm ost- och skinksmörgås",
+                "pris": 8,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              },
+              {
+                "id": "salade",
+                "fr": "une salade",
+                "sv": "en sallad",
+                "pris": 7,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fore-tennisen",
+        "ronder": [
+          {
+            "plats": "Ni ska spela tennis om en timme och vill ha lätt frukost. Du beställer åt dig och din kompis Camille.",
+            "budget": 16,
+            "onskemal": [
+              {
+                "sv": "En varm dryck utan mjölk till dig",
+                "kategori": "dryck",
+                "har": [
+                  "varm"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "En varm choklad till Camille",
+                "vara": "choco"
+              },
+              {
+                "sv": "Något sött till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              },
+              {
+                "sv": "Något sött till er var (två saker)",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": false
+              },
+              {
+                "id": "the",
+                "fr": "un thé",
+                "sv": "ett te",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm"
+                ],
+                "slut": false
+              },
+              {
+                "id": "creme",
+                "fr": "un café crème",
+                "sv": "en kaffe med varm mjölk",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "choco",
+                "fr": "un chocolat chaud",
+                "sv": "en varm choklad",
+                "pris": 6,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croissant",
+                "fr": "un croissant",
+                "sv": "en croissant",
+                "pris": 2,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "pain",
+                "fr": "un pain au chocolat",
+                "sv": "ett chokladbröd",
+                "pris": 3,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": true
+              },
+              {
+                "id": "tartine",
+                "fr": "une tartine",
+                "sv": "en smörgås med smör och sylt",
+                "pris": 4,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "tarte",
+                "fr": "une part de tarte aux pommes",
+                "sv": "en bit äppelpaj",
+                "pris": 7,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              }
+            ]
+          },
+          {
+            "plats": "Efter matchen. Ni vann! Nu vill ni ha lunch på samma café.",
+            "budget": 20,
+            "onskemal": [
+              {
+                "sv": "En kall dryck till dig",
+                "kategori": "dryck",
+                "har": [
+                  "kall"
+                ]
+              },
+              {
+                "sv": "En varm dryck utan mjölk till Camille",
+                "kategori": "dryck",
+                "har": [
+                  "varm"
+                ],
+                "inte": [
+                  "mjolk"
+                ]
+              },
+              {
+                "sv": "En varm smörgås med ost och skinka till dig",
+                "vara": "croque"
+              },
+              {
+                "sv": "Något sött till Camille",
+                "kategori": "mat",
+                "har": [
+                  "sott"
+                ]
+              }
+            ],
+            "meny": [
+              {
+                "id": "eau",
+                "fr": "une eau gazeuse",
+                "sv": "ett kolsyrat vatten",
+                "pris": 3,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": false
+              },
+              {
+                "id": "jus",
+                "fr": "un jus d'orange",
+                "sv": "en apelsinjuice",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "kall"
+                ],
+                "slut": true
+              },
+              {
+                "id": "cafe",
+                "fr": "un café",
+                "sv": "en espresso",
+                "pris": 2,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "kaffe"
+                ],
+                "slut": false
+              },
+              {
+                "id": "the",
+                "fr": "un thé",
+                "sv": "ett te",
+                "pris": 4,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm"
+                ],
+                "slut": false
+              },
+              {
+                "id": "choco",
+                "fr": "un chocolat chaud",
+                "sv": "en varm choklad",
+                "pris": 5,
+                "kategori": "dryck",
+                "egenskaper": [
+                  "varm",
+                  "mjolk"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croque",
+                "fr": "un croque-monsieur",
+                "sv": "en varm ost- och skinksmörgås",
+                "pris": 9,
+                "kategori": "mat",
+                "egenskaper": [
+                  "mattande"
+                ],
+                "slut": false
+              },
+              {
+                "id": "croissant",
+                "fr": "un croissant",
+                "sv": "en croissant",
+                "pris": 2,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": true
+              },
+              {
+                "id": "pain",
+                "fr": "un pain au chocolat",
+                "sv": "ett chokladbröd",
+                "pris": 4,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              },
+              {
+                "id": "tarte",
+                "fr": "une part de tarte aux pommes",
+                "sv": "en bit äppelpaj",
+                "pris": 7,
+                "kategori": "mat",
+                "egenskaper": [
+                  "sott"
+                ],
+                "slut": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

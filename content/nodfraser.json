@@ -1,0 +1,89 @@
+{
+  "granskad": "nej",
+  "fraser": [
+    {
+      "id": "nod-repeter-tu",
+      "fr": "Tu peux répéter ?",
+      "sv": "Kan du säga det igen?",
+      "nar": "När du inte hörde vad din partner sa.",
+      "tilltal": "tu",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Oui, bien sûr.",
+        "sv": "Ja, självklart."
+      },
+      "uttal": "ty pö re-pe-TE – ”peux” låter som ”pö”."
+    },
+    {
+      "id": "nod-repeter-vous",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?",
+      "sv": "Kan ni upprepa det, tack?",
+      "nar": "När du inte förstod någon du inte känner.",
+      "tilltal": "vous",
+      "ton": "artig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Oui, bien sûr.",
+        "sv": "Ja, självklart."
+      },
+      "uttal": "vo po-VE re-pe-TE sil vo PLÄ."
+    },
+    {
+      "id": "nod-comment-dire",
+      "fr": "Comment on dit… ?",
+      "sv": "Hur säger man …?",
+      "nar": "När du saknar ett ord. Säg det svenska ordet på slutet.",
+      "tilltal": "neutral",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "On dit « l'addition ».",
+        "sv": "Man säger ”l'addition” (notan)."
+      },
+      "uttal": "kå-MANG ång DI."
+    },
+    {
+      "id": "nod-pas-compris",
+      "fr": "J'ai pas compris.",
+      "sv": "Jag förstod inte.",
+      "nar": "Vardagligt. Med främlingar är ”Je n'ai pas compris” lite artigare.",
+      "tilltal": "neutral",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "Pas de souci, je répète.",
+        "sv": "Ingen fara, jag säger det igen."
+      },
+      "uttal": "zjä pa kång-PRI – s på slutet hörs inte."
+    },
+    {
+      "id": "nod-lentement",
+      "fr": "Plus lentement, s'il te plaît.",
+      "sv": "Långsammare, tack.",
+      "nar": "Till din partner. Till en främling säger du ”s'il vous plaît”.",
+      "tilltal": "tu",
+      "ton": "neutral",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "D'accord.",
+        "sv": "Okej."
+      },
+      "uttal": "ply lang-tö-MANG, sil tö PLÄ."
+    },
+    {
+      "id": "nod-attends",
+      "fr": "Attends, je réfléchis.",
+      "sv": "Vänta, jag tänker.",
+      "nar": "När du behöver några sekunder till.",
+      "tilltal": "tu",
+      "ton": "vardaglig",
+      "sagsAv": "vi",
+      "svar": {
+        "fr": "T'inquiète, prends ton temps.",
+        "sv": "Lugnt, ta den tid du behöver."
+      },
+      "uttal": "a-TANG, zjö re-fle-SJI."
+    }
+  ]
+}
